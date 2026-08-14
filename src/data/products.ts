@@ -362,7 +362,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
     heroHeadline: 'Would You Like To Know Why You Still Struggle To Get Clients?',
     heroSubheadline: 'Even after trying different strategies and buying lots of client acquisition courses from gurus that promised you $1000 every month? Discover the simple, honest, and powerful HTG Approach.',
     shortDescription: 'A guided, simple, honest, personalized, and powerful strategy to build a brand that attracts clients, rather than chasing them. Attract high-ticket retainers straight to your inbox.',
-    price: 35000,
+    price: 25000,
     originalPrice: 150000,
     currencySymbol: '₦',
     currencySuffix: 'NGN',
@@ -539,7 +539,7 @@ export const PRODUCTS_DATA: Record<string, Product> = {
         answer: "No. Beginners often get trapped because prospects ask for real results they don't have yet. The HTG Approach teaches you how to construct instant credibility, make the client pitch you, and land clients even if you are unknown and untested."
       }
     ],
-    ctaButtonText: "Unlock HTG Client Acquisition - ₦35,000",
+    ctaButtonText: "Unlock HTG Client Acquisition - ₦25,000",
     link: "https://wa.link/du6jrb"
   }
 };

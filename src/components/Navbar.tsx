@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenJoinModal, onOpenCheckout 
               className="relative group px-5 py-2.5 rounded-xl font-black text-xs bg-embergold hover:bg-embergold/90 text-obsidian shadow-lg shadow-embergold/15 active:scale-[0.99] transition-all duration-150 flex items-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 fill-obsidian animate-pulse" />
-              Get HTG Strategy • ₦35,000
+              Get HTG Strategy • ₦25,000
             </button>
           </div>
 
@@ -177,7 +177,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenJoinModal, onOpenCheckout 
               className="w-full py-3.5 px-4 font-black text-center bg-embergold text-obsidian rounded-xl shadow-lg flex items-center justify-center gap-2 text-sm"
             >
               <Sparkles className="w-4 h-4 fill-obsidian" />
-              Get HTG Strategy • ₦35,000 NGN
+              Get HTG Strategy • ₦25,000 NGN
             </button>
           </div>
         </div>

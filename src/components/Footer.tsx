@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
               </li>
               <li>
                 <button onClick={() => handleScrollToSection('pricing')} className="hover:text-embergold transition-colors cursor-pointer text-left text-embergold font-bold">
-                  Price Stack (₦35,000 NGN)
+                  Price Stack (₦25,000 NGN)
                 </button>
               </li>
             </ul>

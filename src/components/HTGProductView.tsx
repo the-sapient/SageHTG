@@ -30,7 +30,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs md:text-sm font-semibold text-slate-200">
-              Honest to God Client Acquisition • <span className="text-embergold font-bold">₦35,000 NGN</span>
+              Honest to God Client Acquisition • <span className="text-embergold font-bold">₦25,000 NGN</span>
             </span>
           </div>
 
@@ -836,7 +836,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
                 But today, you’re not paying ₦150k. Not ₦130k. Not even ₦50k.
               </p>
               <div className="text-4xl sm:text-6xl font-black text-white">
-                ₦35,000 <span className="text-sm font-mono text-embergold font-bold">NGN ONLY</span>
+                ₦25,000 <span className="text-sm font-mono text-embergold font-bold">NGN ONLY</span>
               </div>
               <p className="text-xs text-slate-500 italic max-w-sm mx-auto">
                 Almost less than the cost of shawarma + Coke in a mid-range restaurant.
@@ -853,7 +853,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
               </button>
               
               <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl text-xs text-emerald-400 leading-relaxed text-center">
-                🛡️ <strong>PAYBACK GUARANTEE:</strong> If you practice this 3-month approach once-a-week and submit weekly reports but see absolutely no results, we will fully refund your ₦35,000. No mind games.
+                🛡️ <strong>PAYBACK GUARANTEE:</strong> If you practice this 3-month approach once-a-week and submit weekly reports but see absolutely no results, we will fully refund your ₦25,000. No mind games.
               </div>
             </div>
 
@@ -879,7 +879,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
             <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-sm text-white">🇳🇬 Nigeria Bank Transfer</span>
-                <span className="font-mono text-xs text-embergold font-bold">₦35,000 NGN</span>
+                <span className="font-mono text-xs text-embergold font-bold">₦25,000 NGN</span>
               </div>
               <p className="text-xs text-slate-400">Make a direct transfer to our verified Moniepoint collection channel:</p>
               
