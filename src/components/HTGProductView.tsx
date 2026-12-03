@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { 
   ArrowLeft, Check, Star, Sparkles, Brain, Award, Users, Target, ShieldCheck, Cpu, 
   BookOpen, AlertCircle, XCircle, ChevronDown, MessageSquare, DollarSign, 
-  TrendingUp, Zap, Briefcase, Crown, Mail, ArrowRight, ShieldAlert, Heart, Calendar, Play
+  TrendingUp, Zap, Briefcase, Crown, Mail, ArrowRight, ShieldAlert, Heart, Calendar, Play, Copy
 } from 'lucide-react';
 import { Product, ViewId } from '../types';
 import { motion } from 'motion/react';
@@ -16,9 +16,33 @@ interface HTGProductViewProps {
 export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitchView, onOpenCheckout }) => {
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(null);
   const [activeBonusTab, setActiveBonusTab] = useState<number>(0);
+  const [copiedAccount, setCopiedAccount] = useState<boolean>(false);
 
   const toggleFaq = (idx: number) => {
     setOpenFaqIdx(openFaqIdx === idx ? null : idx);
+  };
+
+  const handleCopyAccountNumber = async () => {
+    const accountNumber = '9042447293';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(accountNumber);
+      } else {
+        throw new Error('Clipboard API unavailable');
+      }
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = accountNumber;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setCopiedAccount(true);
+    setTimeout(() => setCopiedAccount(false), 2500);
   };
 
   return (
@@ -30,7 +54,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <span className="text-xs md:text-sm font-semibold text-slate-200">
-              Honest to God Client Acquisition • <span className="text-embergold font-bold">₦25,000 NGN</span>
+              Honest to God Client Acquisition • <span className="text-embergold font-bold">₦35,000 NGN</span>
             </span>
           </div>
 
@@ -161,7 +185,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
                   Get HTG Acquisition • {product.currencySymbol || '₦'}{product.price.toLocaleString()} {product.currencySuffix}
                 </button>
                 <div className="flex items-center justify-center gap-4 text-[11px] text-slate-500 font-mono">
-                  <span>🔒 Secure Moniepoint Checkout</span>
+                  <span>🔒 Verified OPay Bank Transfer</span>
                   <span>•</span>
                   <span>🤝 Payback Guarantee Backed</span>
                 </div>
@@ -836,7 +860,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
                 But today, you’re not paying ₦150k. Not ₦130k. Not even ₦50k.
               </p>
               <div className="text-4xl sm:text-6xl font-black text-white">
-                ₦25,000 <span className="text-sm font-mono text-embergold font-bold">NGN ONLY</span>
+                ₦35,000 <span className="text-sm font-mono text-embergold font-bold">NGN ONLY</span>
               </div>
               <p className="text-xs text-slate-500 italic max-w-sm mx-auto">
                 Almost less than the cost of shawarma + Coke in a mid-range restaurant.
@@ -853,7 +877,7 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
               </button>
               
               <div className="bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-xl text-xs text-emerald-400 leading-relaxed text-center">
-                🛡️ <strong>PAYBACK GUARANTEE:</strong> If you practice this 3-month approach once-a-week and submit weekly reports but see absolutely no results, we will fully refund your ₦25,000. No mind games.
+                🛡️ <strong>PAYBACK GUARANTEE:</strong> If you practice this 3-month approach once-a-week and submit weekly reports but see absolutely no results, we will fully refund your ₦35,000. No mind games.
               </div>
             </div>
 
@@ -861,83 +885,90 @@ export const HTGProductView: React.FC<HTGProductViewProps> = ({ product, onSwitc
         </div>
       </section>
 
-      {/* 10. BANK TRANSFER & MOBILE MONEY CHOICES */}
-      <section className="py-20 bg-slate-950 border-t border-slate-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <h3 className="text-2xl font-extrabold text-white">
-              Alternative Payment Directions
-            </h3>
-            <p className="text-xs text-slate-400 mt-2 font-mono">
-              Choose Direct Bank Transfer or Mobile Money below
-            </p>
-          </div>
+      {/* 10. PAYMENT METHOD SECTION (Arranged per reference structure) */}
+      <section id="payment" className="py-20 bg-slate-950 border-t border-slate-900">
+        <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-gradient-to-b from-slate-900/90 to-slate-950 rounded-3xl p-6 sm:p-10 border-2 border-embergold/30 shadow-2xl text-center space-y-8">
+            <div className="space-y-3">
+              <span className="px-3.5 py-1 text-[11px] font-black uppercase tracking-widest bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 rounded-full inline-block font-mono">
+                DIRECT BANK TRANSFER
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+                Payment Method
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-400">
+                Send your payment of <strong className="text-embergold">₦35,000</strong> to the verified OPay account below
+              </p>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
-            {/* Nigeria Transfer Card */}
-            <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-white">🇳🇬 Nigeria Bank Transfer</span>
-                <span className="font-mono text-xs text-embergold font-bold">₦25,000 NGN</span>
+            {/* Bank Details Box */}
+            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-6 text-left divide-y divide-slate-800/80">
+              <div className="flex items-center justify-between gap-4 py-3.5">
+                <span className="text-xs sm:text-sm text-slate-400 font-semibold">Bank</span>
+                <span className="text-sm sm:text-base font-bold text-white">OPay</span>
               </div>
-              <p className="text-xs text-slate-400">Make a direct transfer to our verified Moniepoint collection channel:</p>
-              
-              <div className="bg-slate-950 p-4 rounded-xl space-y-2.5 font-mono text-xs border border-slate-850">
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Bank:</span>
-                  <span className="text-white font-bold">Moniepoint</span>
+
+              <div className="bg-embergold/10 border border-embergold/25 rounded-xl px-4 py-4 my-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span className="text-xs sm:text-sm text-slate-300 font-semibold">Account Number</span>
+                <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
+                  <span id="opay-account-number" className="font-mono text-xl sm:text-2xl font-black text-embergold tracking-wider select-all">
+                    9042447293
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyAccountNumber}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-embergold hover:bg-embergold/90 text-obsidian font-bold text-xs shadow-md transition-all cursor-pointer active:scale-95 shrink-0"
+                    aria-label="Copy OPay account number"
+                  >
+                    {copiedAccount ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>Copy Account Number</span>
+                      </>
+                    )}
+                  </button>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account:</span>
-                  <span className="text-embergold font-bold select-all">9123006608</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account Name:</span>
-                  <span className="text-white font-bold text-right">Chidiebube Nicholas Divine</span>
-                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5">
+                <span className="text-xs sm:text-sm text-slate-400 font-semibold">Account Name</span>
+                <span className="text-sm sm:text-base font-bold text-white sm:text-right">
+                  Chidiebube Nicholas Divine
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 pt-3.5 pb-1">
+                <span className="text-xs sm:text-sm text-slate-400 font-semibold">Course Price</span>
+                <span className="font-mono text-lg sm:text-xl font-black text-embergold">₦35,000 NGN</span>
               </div>
             </div>
 
-            {/* Ghana Mobile Money Card */}
-            <div className="bg-slate-900/40 p-6 rounded-2xl border border-slate-800 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-sm text-white">🇬🇭 Ghana Mobile Money</span>
-                <span className="font-mono text-xs text-embergold font-bold">150 Ghana Cedis</span>
+            {/* Clear Payment Instructions & WhatsApp Evidence Button */}
+            <div className="max-w-lg mx-auto space-y-5">
+              <div className="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p>
+                  Make a transfer of <strong className="text-white">₦35,000</strong> to the <strong className="text-white">OPay</strong> account above (<span className="font-mono text-embergold font-bold">9042447293</span> — <strong className="text-white">Chidiebube Nicholas Divine</strong>).
+                </p>
+                <p className="text-slate-400">
+                  Once your transfer is completed, click the WhatsApp button below to submit your payment evidence/screenshot for immediate verification and access.
+                </p>
               </div>
-              <p className="text-xs text-slate-400">Make a direct mobile money transfer to our verified Vodafone line:</p>
-              
-              <div className="bg-slate-950 p-4 rounded-xl space-y-2.5 font-mono text-xs border border-slate-850">
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Network:</span>
-                  <span className="text-white font-bold">Vodafone line</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Number:</span>
-                  <span className="text-embergold font-bold select-all">0502328878</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">Account Name:</span>
-                  <span className="text-white font-bold text-right">Nsofor Chidinma</span>
-                </div>
-              </div>
+
+              <a
+                href="https://wa.link/372zfv"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition-all flex items-center justify-center gap-2.5 active:scale-[0.99]"
+              >
+                <MessageSquare className="w-5 h-5 fill-white shrink-0" />
+                <span>Send Payment Evidence via WhatsApp</span>
+              </a>
             </div>
-
-          </div>
-
-          <div className="text-center mt-10 space-y-4">
-            <p className="text-xs text-slate-400">
-              Once transfer is done, send your evidence using the button below or our chat channel.
-            </p>
-            <a 
-              href="https://wa.me/2348165159748"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition-all"
-            >
-              <MessageSquare className="w-4 h-4 fill-white" />
-              Send Evidence of Payment via WhatsApp
-            </a>
           </div>
         </div>
       </section>

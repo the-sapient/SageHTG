@@ -76,7 +76,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
               </li>
               <li>
                 <button onClick={() => handleScrollToSection('pricing')} className="hover:text-embergold transition-colors cursor-pointer text-left text-embergold font-bold">
-                  Price Stack (₦25,000 NGN)
+                  Price Stack (₦35,000 NGN)
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleScrollToSection('payment')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                  Payment Method (OPay)
                 </button>
               </li>
             </ul>
@@ -87,20 +92,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
             <div>
               <div className="flex items-center gap-1.5 text-embergold text-xs font-semibold uppercase mb-2">
                 <Sparkles className="w-3.5 h-3.5" />
-                Verified Payment Channel
+                Verified Payment &amp; WhatsApp Contact
               </div>
               <h5 className="text-white font-bold text-sm mb-1">
-                Moniepoint &amp; Ghana Mobile Money Ready
+                OPay Bank Transfer • ₦35,000 NGN
               </h5>
               <p className="text-xs text-slate-400">
-                You can make direct bank transfers to Moniepoint (<span className="text-embergold font-mono font-bold">9123006608</span>) or Ghana Vodafone Cash (<span className="text-embergold font-mono font-bold">0502328878</span>) and send payment proof.
+                Make a direct transfer of <span className="text-white font-semibold">₦35,000</span> to OPay (<span className="text-embergold font-mono font-bold">9042447293</span> — Chidiebube Nicholas Divine) and send your payment evidence on WhatsApp.
               </p>
             </div>
             
             <a 
-              href="https://wa.me/2348165159748" 
+              href="https://wa.link/372zfv" 
               target="_blank" 
-              rel="noopener noreferrer"
+              rel="noopener noreferrer" 
               className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition-all cursor-pointer text-center flex items-center justify-center gap-2 shadow-lg"
             >
               <MessageSquare className="w-4 h-4 fill-white" />
@@ -119,6 +124,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
             <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
             <span className="hover:text-slate-400 cursor-pointer">Terms of Access</span>
             <span className="hover:text-slate-400 cursor-pointer">Payback Guarantee</span>
+            <a href="https://wa.link/372zfv" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1 font-semibold">
+              <MessageSquare className="w-3 h-3" />
+              WhatsApp Contact
+            </a>
             <a href="mailto:mmcsupport123@gmail.com" className="hover:text-slate-400 cursor-pointer flex items-center gap-1">
               <Mail className="w-3 h-3" />
               mmcsupport123@gmail.com
