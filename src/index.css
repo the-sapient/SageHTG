@@ -11,3 +11,11 @@
   --color-embergold: #C49A3C;
 }
 
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+}
+

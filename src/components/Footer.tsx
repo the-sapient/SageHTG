@@ -1,6 +1,7 @@
 import React from 'react';
 import { Sparkles, ShieldCheck, ArrowUpRight, MessageSquare, Mail } from 'lucide-react';
 import { MMCExactLogoSVG } from './MMCLogo';
+import { scrollToSection } from '../utils/scroll';
 
 interface FooterProps {
   onOpenJoinModal: () => void;
@@ -9,8 +10,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout }) => {
   const handleScrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection(sectionId);
   };
 
   return (
@@ -48,39 +48,39 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
             <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">
               Navigation &amp; Roadmap
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-1.5 text-xs">
               <li>
-                <button onClick={() => handleScrollToSection('problem')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                <button type="button" onClick={() => handleScrollToSection('problem')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left">
                   The Cold Pitching Scam
                 </button>
               </li>
               <li>
-                <button onClick={() => handleScrollToSection('shift')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                <button type="button" onClick={() => handleScrollToSection('shift')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left">
                   The "Involve Me" Strategy
                 </button>
               </li>
               <li>
-                <button onClick={() => handleScrollToSection('proof')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                <button type="button" onClick={() => handleScrollToSection('proof')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left">
                   Peter Achusim &amp; Machala Proof
                 </button>
               </li>
               <li>
-                <button onClick={() => handleScrollToSection('roadmap')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                <button type="button" onClick={() => handleScrollToSection('roadmap')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left">
                   3-Month Friday Classes Roadmap
                 </button>
               </li>
               <li>
-                <button onClick={() => handleScrollToSection('bonuses')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                <button type="button" onClick={() => handleScrollToSection('bonuses')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left">
                   🎁 5 Exclusive Vault Bonuses
                 </button>
               </li>
               <li>
-                <button onClick={() => handleScrollToSection('pricing')} className="hover:text-embergold transition-colors cursor-pointer text-left text-embergold font-bold">
+                <button type="button" onClick={() => handleScrollToSection('pricing')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left text-embergold font-bold">
                   Price Stack (₦35,000 NGN)
                 </button>
               </li>
               <li>
-                <button onClick={() => handleScrollToSection('payment')} className="hover:text-embergold transition-colors cursor-pointer text-left">
+                <button type="button" onClick={() => handleScrollToSection('payment')} className="py-1 hover:text-embergold transition-colors cursor-pointer text-left">
                   Payment Method (OPay)
                 </button>
               </li>
@@ -106,9 +106,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
               href="https://wa.link/372zfv" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition-all cursor-pointer text-center flex items-center justify-center gap-2 shadow-lg"
+              className="w-full py-3 px-4 min-h-[44px] bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition-all cursor-pointer text-center flex items-center justify-center gap-2 shadow-lg"
             >
-              <MessageSquare className="w-4 h-4 fill-white" />
+              <MessageSquare className="w-4 h-4 fill-white shrink-0" />
               Send Proof via WhatsApp
             </a>
           </div>
@@ -116,20 +116,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenJoinModal, onOpenCheckout 
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4 text-center md:text-left">
           <div>
             © {new Date().getFullYear()} Honest to God Client Acquisition (HTG). All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
-            <span className="hover:text-slate-400 cursor-pointer">Privacy Policy</span>
-            <span className="hover:text-slate-400 cursor-pointer">Terms of Access</span>
-            <span className="hover:text-slate-400 cursor-pointer">Payback Guarantee</span>
-            <a href="https://wa.link/372zfv" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1 font-semibold">
-              <MessageSquare className="w-3 h-3" />
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-5 gap-y-2.5">
+            <span className="hover:text-slate-400 cursor-pointer py-1">Privacy Policy</span>
+            <span className="hover:text-slate-400 cursor-pointer py-1">Terms of Access</span>
+            <span className="hover:text-slate-400 cursor-pointer py-1">Payback Guarantee</span>
+            <a href="https://wa.link/372zfv" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 transition-colors flex items-center gap-1 font-semibold py-1">
+              <MessageSquare className="w-3 h-3 shrink-0" />
               WhatsApp Contact
             </a>
-            <a href="mailto:mmcsupport123@gmail.com" className="hover:text-slate-400 cursor-pointer flex items-center gap-1">
-              <Mail className="w-3 h-3" />
+            <a href="mailto:mmcsupport123@gmail.com" className="hover:text-slate-400 cursor-pointer flex items-center gap-1 py-1 break-all">
+              <Mail className="w-3 h-3 shrink-0" />
               mmcsupport123@gmail.com
             </a>
           </div>

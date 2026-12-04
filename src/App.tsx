@@ -6,6 +6,7 @@ import { Footer } from './components/Footer';
 import { HTGProductView } from './components/HTGProductView';
 import { JoinModal } from './components/JoinModal';
 import { CheckoutModal } from './components/CheckoutModal';
+import { scrollToSection } from './utils/scroll';
 
 export default function App() {
   const [isJoinModalOpen, setIsJoinModalOpen] = useState(false);
@@ -13,22 +14,18 @@ export default function App() {
 
   const htgProduct = PRODUCTS_DATA['profit-playbook'];
 
-  const handleOpenCheckout = (prod?: Product) => {
-    const targetProduct = prod || htgProduct;
-    if (targetProduct.link) {
-      window.open(targetProduct.link, '_blank', 'noopener,noreferrer');
-    } else {
-      setCheckoutProduct(targetProduct);
-    }
+  // Route every order / enrollment CTA directly to the Payment Section first
+  const handleGoToPayment = () => {
+    scrollToSection('payment');
   };
 
   return (
-    <div className="min-h-screen bg-obsidian text-bonewhite selection:bg-embergold selection:text-obsidian font-sans">
+    <div className="min-h-screen overflow-x-clip bg-obsidian text-bonewhite selection:bg-embergold selection:text-obsidian font-sans">
       
       {/* Top Navbar */}
       <Navbar
         onOpenJoinModal={() => setIsJoinModalOpen(true)}
-        onOpenCheckout={() => handleOpenCheckout(htgProduct)}
+        onOpenCheckout={handleGoToPayment}
       />
 
       {/* Main Dedicated Landing Page */}
@@ -36,14 +33,14 @@ export default function App() {
         <HTGProductView
           product={htgProduct}
           onSwitchView={() => {}}
-          onOpenCheckout={handleOpenCheckout}
+          onOpenCheckout={handleGoToPayment}
         />
       </main>
 
       {/* Footer */}
       <Footer
         onOpenJoinModal={() => setIsJoinModalOpen(true)}
-        onOpenCheckout={() => handleOpenCheckout(htgProduct)}
+        onOpenCheckout={handleGoToPayment}
       />
 
       {/* Join Community Modal */}
